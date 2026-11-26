@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAME. - 붉은사막 Enhanced</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <style>
+        :root {
+            --primary-color: #3b52e2;
+            --dark-color: #1a1e29;
+            --gray-text: #475467;
+            --light-gray: #667085;
+            --border-color: #eaecf0;
+            --placeholder-bg: #f2f4f7;
+            --accent-brown: #8c6d46;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* 공통 상단 헤더 */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 6%;
+            border-bottom: 1px solid var(--border-color);
+            background-color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #101828;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #475467;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a.active,
+        nav a:hover {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .header-buttons {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .btn-login {
+            text-decoration: none;
+            color: #344054;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .btn-start-dark {
+            background-color: var(--dark-color);
+            color: #ffffff;
+            padding: 11px 26px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .btn-start-dark:hover {
+            background-color: #0b0d12;
+        }
+
+        /* 메인 컨테이너 */
+        .detail-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 36px 4% 80px;
+        }
+
+        .game-title {
+            font-size: 36px;
+            font-weight: 800;
+            color: #101828;
+            letter-spacing: -0.8px;
+            margin-bottom: 24px;
+        }
+
+        /* 상단 2단 레이아웃 (메인 미디어 + 우측 요약) */
+        .detail-hero {
+            display: grid;
+            grid-template-columns: 1.65fr 1fr;
+            gap: 28px;
+            align-items: start;
+            margin-bottom: 56px;
+        }
+
+        .media-placeholder {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: var(--placeholder-bg);
+            border: 1.5px dashed #d0d5dd;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #98a2b3;
+            font-size: 15px;
+            font-weight: 600;
+            overflow: hidden;
+        }
+
+        .media-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .side-info {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .cover-placeholder {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: var(--placeholder-bg);
+            border: 1.5px dashed #d0d5dd;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #98a2b3;
+            font-size: 14px;
+            font-weight: 600;
+            overflow: hidden;
+        }
+
+        .short-desc {
+            font-size: 13px;
+            color: var(--gray-text);
+            line-height: 1.65;
+            text-align: center;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .meta-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .meta-label {
+            color: var(--light-gray);
+            font-weight: 600;
+        }
+
+        .meta-value {
+            color: #101828;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .genre-block {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .genre-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .genre-tag {
+            background-color: #f2f4f7;
+            color: #344054;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* 하단 게임 정보 섹션 */
+        .info-section {
+            margin-top: 20px;
+        }
+
+        .section-heading {
+            font-size: 18px;
+            font-weight: 800;
+            color: #101828;
+            padding-bottom: 12px;
+            border-bottom: 1.5px solid #d0d5dd;
+            margin-bottom: 36px;
+        }
+
+        .info-content {
+            max-width: 820px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .info-subtitle {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--accent-brown);
+            margin-bottom: 24px;
+        }
+
+        .info-body {
+            font-size: 16px;
+            color: #344054;
+            line-height: 1.9;
+            word-break: keep-all;
+        }
+
+        /* 반응형 */
+        @media (max-width: 960px) {
+            .detail-hero {
+                grid-template-columns: 1fr;
+            }
+            .short-desc {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 640px) {
+            header {
+                padding: 16px 5%;
+            }
+            nav ul {
+                gap: 20px;
+            }
+            .game-title {
+                font-size: 28px;
+            }
+            .info-body {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 공통 상단 헤더 -->
+    <header>
+        <a href="index.html" class="logo">GAME<span>.</span></a>
+        <nav>
+            <ul>
+                <li><a href="index.html">홈</a></li>
+                <li><a href="explore.html" class="active">게임 탐색</a></li>
+                <li><a href="test.html">취향 테스트</a></li>
+            </ul>
+        </nav>
+        <div class="header-buttons">
+            <a href="login.html" class="btn-login">로그인</a>
+            <a href="test.html" class="btn-start-dark">시작하기</a>
+        </div>
+    </header>
+
+    <!-- 게임 상세 내용 -->
+    <main class="detail-container">
+        <h1 class="game-title"></h1>
+
+        <section class="detail-hero">
+            <!-- 좌측 메인 스크린샷/영상 영역 -->
+            <div class="media-placeholder">
+                <!-- API 연동 시: <img src="스크린샷URL" alt="게임 메인 이미지"> -->
+                메인 스크린샷 / 영상 영역
+            </div>
+
+            <!-- 우측 커버 및 기본 정보 -->
+            <aside class="side-info">
+                <div class="cover-placeholder">
+                    <!-- API 연동 시: <img src="커버URL" alt="게임 커버 이미지"> -->
+                    게임 커버 이미지 영역
+                </div>
+
+                <p class="short-desc">
+                </p>
+
+                <div class="meta-row">
+                    <span class="meta-label">개발자:</span>
+                    <span class="meta-value">Pearl Abyss</span>
+                </div>
+
+                <div class="genre-block">
+                    <span class="meta-label">장르</span>
+                    <div class="genre-tags">
+                        <span class="genre-tag"></span>
+                        <span class="genre-tag"></span>
+                        <span class="genre-tag"></span>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <!-- 하단 게임 정보 -->
+        <section class="info-section">
+            <h2 class="section-heading">게임 정보</h2>
+            <div class="info-content">
+                <h3 class="info-subtitle"></h3>
+                <p class="info-body">
+                    <br>
+                    <br>
+                    <br>
+                   <br>
+                    <br>
+                   <br>
+                    <br>
+                    <br>
+                    <br>
+                   
+                </p>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
