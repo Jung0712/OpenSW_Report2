@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAME. - 게임 탐색</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <style>
+        :root {
+            --primary-color: #3b52e2;
+            --primary-hover: #2a3eb2;
+            --dark-color: #1a1e29;
+            --gray-text: #667085;
+            --border-color: #eaecf0;
+            --placeholder-bg: #f2f4f7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--dark-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 상단 헤더 (메인 페이지와 동일 구조) */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 6%;
+            border-bottom: 1px solid var(--border-color);
+            background-color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #101828;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #475467;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a.active,
+        nav a:hover {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .header-buttons {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .btn-login {
+            text-decoration: none;
+            color: #344054;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .btn-start-dark {
+            background-color: var(--dark-color);
+            color: #ffffff;
+            padding: 11px 26px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .btn-start-dark:hover {
+            background-color: #0b0d12;
+        }
+
+        /* 메인 레이아웃 (좌측 사이드바 + 우측 게임 리스트) */
+        .page-container {
+            display: flex;
+            flex: 1;
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        /* 좌측 카테고리 사이드바 */
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            padding: 36px 28px;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .sidebar-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #101828;
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .filter-group {
+            margin-bottom: 40px;
+        }
+
+        .filter-group-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #667085;
+            margin-bottom: 18px;
+        }
+
+        .filter-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .filter-item label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: #667085;
+            user-select: none;
+            transition: color 0.15s;
+        }
+
+        .filter-item label:hover {
+            color: #101828;
+        }
+
+        /* 커스텀 체크박스 */
+        .filter-item input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 1.5px solid #98a2b3;
+            border-radius: 3px;
+            background-color: #ffffff;
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+            transition: all 0.15s ease;
+        }
+
+        .filter-item input[type="checkbox"]:checked {
+            border-color: var(--primary-color);
+            background-color: var(--primary-color);
+        }
+
+        .filter-item input[type="checkbox"]:checked::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 2px;
+            width: 6px;
+            height: 11px;
+            border: solid #ffffff;
+            border-width: 0 2.5px 2.5px 0;
+            transform: rotate(45deg);
+        }
+
+        .filter-item input[type="checkbox"]:checked + span {
+            color: #101828;
+        }
+
+        /* 우측 게임 그리드 영역 */
+        .content-area {
+            flex: 1;
+            padding: 44px 56px;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 36px;
+        }
+
+        /* 이미지 제외 플레이스홀더 카드 */
+        .game-card {
+            aspect-ratio: 3 / 4;
+            background-color: var(--placeholder-bg);
+            border: 1.5px dashed #d0d5dd;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #98a2b3;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 24px rgba(16, 24, 40, 0.08);
+        }
+
+        .game-card-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #475467;
+        }
+
+        .game-card-sub {
+            font-size: 13px;
+            color: #98a2b3;
+        }
+
+        /* 반응형 처리 */
+        @media (max-width: 1024px) {
+            .game-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+            .content-area {
+                padding: 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 16px 5%;
+            }
+            nav ul {
+                gap: 20px;
+            }
+            .page-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                padding: 24px 5%;
+            }
+            .sidebar-title {
+                text-align: left;
+                margin-bottom: 20px;
+            }
+            .filter-list {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 12px 20px;
+            }
+            .content-area {
+                padding: 24px 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 상단 헤더 -->
+    <header>
+        <a href="#" class="logo">GAME<span>.</span></a>
+        <nav>
+            <ul>
+                <li><a href="#">홈</a></li>
+                <li><a href="#" class="active">게임 탐색</a></li>
+                <li><a href="#">취향 테스트</a></li>
+            </ul>
+        </nav>
+        <div class="header-buttons">
+            <a href="#" class="btn-login">로그인</a>
+            <a href="#" class="btn-start-dark">시작하기</a>
+        </div>
+    </header>
+
+    <!-- 메인 영역 -->
+    <div class="page-container">
+        <!-- 좌측 카테고리 필터 -->
+        <aside class="sidebar">
+            <h2 class="sidebar-title">카테고리</h2>
+
+            <div class="filter-group">
+                <h3 class="filter-group-title">플레이모드</h3>
+                <ul class="filter-list">
+                    <li class="filter-item">
+                        <label>
+                            <input type="checkbox" name="mode" value="singleplayer">
+                            <span>싱글 플레이</span>
+                        </label>
+                    </li>
+                    <li class="filter-item">
+                        <label>
+                            <input type="checkbox" name="mode" value="multiplayer">
+                            <span>멀티 플레이</span>
+                        </label>
+                    </li>
+                    <li class="filter-item">
+                        <label>
+                            <input type="checkbox" name="mode" value="coop">
+                            <span>협동</span>
+                        </label>
+                    </li>
+                    <li class="filter-item">
+                        <label>
+                            <input type="checkbox" name="mode" value="pvp">
+                            <span>PVP</span>
+                        </label>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="filter-group">
+                <h3 class="filter-group-title">게임 장르</h3>
+                <ul class="filter-list">
+                    <li class="filter-item">
+                        <label>
+                            <input type="checkbox" name="genre" value="action">
+                            <span>액션 (Action)</span>
+                        </label>
+                    </li>
+                    <li class="filter-item">
+                        <label>
+                            <input type="checkbox" name="genre" value="open-world" checked>
+                            <span>오픈월드 (Open World)</span>
+                        </label>
+                    </li>
+                    <li class="filter-item">
+                        <label>
+                            <input type="checkbox" name="genre" value="adventure">
+                            <span>어드벤처 (Adventure)</span>
+                        </label>
+                    </li>
+                    <li class="filter-item">
+                        <label>
+                            <input type="checkbox" name="genre" value="rpg">
+                            <span>롤플레잉 (RPG)</span>
+                        </label>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- 우측 게임 카드 6개 (이미지 제외) -->
+        <main class="content-area">
+            <section class="game-grid" id="gameGrid">
+                <article class="game-card">
+                    <span class="game-card-title">게임 1</span>
+                    <span class="game-card-sub">이미지 영역</span>
+                </article>
+                <article class="game-card">
+                    <span class="game-card-title">게임 2</span>
+                    <span class="game-card-sub">이미지 영역</span>
+                </article>
+                <article class="game-card">
+                    <span class="game-card-title">게임 3</span>
+                    <span class="game-card-sub">이미지 영역</span>
+                </article>
+                <article class="game-card">
+                    <span class="game-card-title">게임 4</span>
+                    <span class="game-card-sub">이미지 영역</span>
+                </article>
+                <article class="game-card">
+                    <span class="game-card-title">게임 5</span>
+                    <span class="game-card-sub">이미지 영역</span>
+                </article>
+                <article class="game-card">
+                    <span class="game-card-title">게임 6</span>
+                    <span class="game-card-sub">이미지 영역</span>
+                </article>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>

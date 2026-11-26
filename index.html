@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GAME. - 사용자 취향에 맞는 게임 추천 시스템</title>
+    <!-- 눈누 프리텐다드 폰트 적용 (피그마 디자인에 어울리는 깔끔한 서체) -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <style>
+        :root {
+            --primary-color: #3b52e2;
+            --primary-hover: #2a3eb2;
+            --dark-color: #1a1e29;
+            --gray-text: #667085;
+            --light-bg: #f8f9fc;
+            --chip-bg: #eef2ff;
+            --chip-text: #4338ca;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* 네비게이션 바 */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 8%;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #101828;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #475467;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a.active {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .header-buttons {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .btn-login {
+            text-decoration: none;
+            color: #344054;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .btn-start-dark {
+            background-color: var(--dark-color);
+            color: #ffffff;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .btn-start-dark:hover {
+            background-color: #0b0d12;
+        }
+
+        /* 메인 히어로 섹션 */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 80px 8% 100px 8%;
+            max-width: 1440px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 580px;
+        }
+
+        .hero-tagline {
+            color: var(--primary-color);
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.4;
+            margin-bottom: 24px;
+            color: #101828;
+            letter-spacing: -1px;
+        }
+
+        .hero-description {
+            font-size: 16px;
+            color: var(--gray-text);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-description span {
+            display: block;
+        }
+
+        .cta-group {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn-start-blue {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 16px 36px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-start-blue:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-sub-link {
+            color: #667085;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .btn-sub-link:hover {
+            color: var(--dark-color);
+        }
+
+        /* 우측 비주얼 및 태그 영역 */
+        .hero-visual {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 480px;
+        }
+
+        .sub-caption {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 0.05em;
+            margin-bottom: 20px;
+        }
+
+        .visual-container {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 일러스트 이미지 */
+        .main-illustration {
+            width: 260px;
+            height: auto;
+            display: block;
+            z-index: 1;
+        }
+
+        /* 둥근 칩 형태의 태그 */
+        .chip {
+            position: absolute;
+            background-color: var(--chip-bg);
+            color: var(--chip-text);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(59, 82, 226, 0.06);
+            letter-spacing: 0.02em;
+            z-index: 2;
+        }
+
+        .chip.rpg {
+            top: 25px;
+            left: 0px;
+        }
+
+        .chip.adventure {
+            top: 155px;
+            right: -10px;
+        }
+
+        .chip.indie {
+            bottom: 30px;
+            left: 0px;
+        }
+
+        .under-text {
+            font-size: 13px;
+            color: #98a2b3;
+            margin-top: 40px;
+            font-weight: 500;
+        }
+
+        /* 하단 프로세스 카드 섹션 */
+        .process-section {
+            background-color: #f8f9fc;
+            margin: 0 8% 80px 8%;
+            padding: 40px;
+            border-radius: 16px;
+            max-width: 1440px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .process-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .process-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            position: relative;
+        }
+
+        /* 카드 사이 구분선 */
+        .process-card:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: 10%;
+            height: 80%;
+            width: 1px;
+            background-color: #e4e7ec;
+        }
+
+        .process-num {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-color);
+            line-height: 1;
+            margin-top: 2px;
+        }
+
+        .process-info h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #101828;
+            margin-bottom: 6px;
+        }
+
+        .process-info p {
+            font-size: 14px;
+            color: var(--gray-text);
+            line-height: 1.4;
+        }
+
+        /* 반응형 스타일 */
+        @media (max-width: 1024px) {
+            header {
+                padding: 20px 4%;
+            }
+            .hero {
+                flex-direction: column;
+                gap: 60px;
+                padding: 60px 4%;
+                text-align: center;
+            }
+            .hero-content {
+                max-width: 100%;
+            }
+            .cta-group {
+                justify-content: center;
+            }
+            .process-section {
+                margin: 0 4% 60px 4%;
+            }
+            .process-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .process-card:not(:last-child)::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 헤더 영역 -->
+    <header>
+        <div class="logo">GAME<span>.</span></div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">홈</a></li>
+                <li><a href="#">게임 탐색</a></li>
+                <li><a href="#">취향 테스트</a></li>
+            </ul>
+        </nav>
+        <div class="header-buttons">
+            <a href="#" class="btn-login">로그인</a>
+            <a href="#" class="btn-start-dark">시작하기</a>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 (Hero Section) -->
+    <main class="hero">
+        <!-- 좌측 텍스트 & 버튼 영역 -->
+        <section class="hero-content">
+            <p class="hero-tagline">사용자 취향에 맞는 게임 추천 시스템</p>
+            <h1 class="hero-title">
+                취향은 다르게,<br>
+                게임은 나답게.
+            </h1>
+            <p class="hero-description">
+                수많은 게임 중, 내 취향에 맞는 다음 게임을 만나보세요.
+                <span>RAWG API를 기반으로 나에게 어울리는 게임을 추천해 드려요.</span>
+            </p>
+            <div class="cta-group">
+                <a href="#" class="btn-start-blue">
+                    시작하기
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7 17L17 7M17 7H9M17 7V15" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <a href="#" class="btn-sub-link">나의 게임 취향 알아보기</a>
+            </div>
+        </section>
+
+        <!-- 우측 그래픽 & 키워드 영역 -->
+        <section class="hero-visual">
+            <span class="sub-caption">YOUR NEXT FAVORITE</span>
+            <div class="visual-container">
+                <!-- 게임 태그 칩 (피그마 디자인 위치 맞춤) -->
+                <span class="chip rpg">RPG</span>
+                <span class="chip adventure">ADVENTURE</span>
+                <span class="chip indie">INDIE</span>
+                
+                <!-- 일러스트 이미지 (파일명 `image_1.png` 적용) -->
+                <img src="image/game.jpg" alt="게임 컨트롤러와 손 일러스트" class="main-illustration">
+            </div>
+            <p class="under-text">새로운 플레이가 시작되는 곳</p>
+        </section>
+    </main>
+
+    <!-- 하단 순서/방법 설명 영역 -->
+    <section class="process-section">
+        <div class="process-container">
+            <!-- 01단계 -->
+            <div class="process-card">
+                <span class="process-num">01</span>
+                <div class="process-info">
+                    <h3>취향을 알려주세요</h3>
+                    <p>좋아하는 장르와 플레이 스타일을 선택해요.</p>
+                </div>
+            </div>
+            <!-- 02단계 -->
+            <div class="process-card">
+                <span class="process-num">02</span>
+                <div class="process-info">
+                    <h3>나에게 맞는 게임 발견</h3>
+                    <p>취향을 바탕으로 어울리는 게임을 찾아요.</p>
+                </div>
+            </div>
+            <!-- 03단계 -->
+            <div class="process-card">
+                <span class="process-num">03</span>
+                <div class="process-info">
+                    <h3>다음 플레이 시작</h3>
+                    <p>마음에 드는 게임을 살펴보고 선택해요.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
