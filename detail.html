@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GAME. - 붉은사막 Enhanced</title>
+    <title>GAME. - 게임 상세 정보</title>
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
     <style>
         :root {
@@ -109,6 +109,46 @@
             padding: 36px 4% 80px;
         }
 
+        .detail-top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: #ffffff;
+            color: #475467;
+            font-size: 13.5px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .btn-back:hover {
+            border-color: #cbd5e1;
+            background-color: #f8fafc;
+            color: #101828;
+        }
+
+        .status-badge {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--primary-color);
+            background-color: #eef2ff;
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+
         .game-title {
             font-size: 36px;
             font-weight: 800;
@@ -141,10 +181,17 @@
             overflow: hidden;
         }
 
-        .media-placeholder img {
+        .media-placeholder.has-image,
+        .cover-placeholder.has-image {
+            border: none;
+        }
+
+        .media-placeholder img,
+        .cover-placeholder img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            display: block;
         }
 
         .side-info {
@@ -169,12 +216,13 @@
         }
 
         .short-desc {
-            font-size: 13px;
+            font-size: 13.5px;
             color: var(--gray-text);
             line-height: 1.65;
-            text-align: center;
+            text-align: left;
             padding-bottom: 14px;
             border-bottom: 1px solid var(--border-color);
+            word-break: keep-all;
         }
 
         .meta-row {
@@ -182,6 +230,7 @@
             align-items: baseline;
             gap: 8px;
             font-size: 13px;
+            flex-wrap: wrap;
         }
 
         .meta-label {
@@ -249,15 +298,17 @@
             color: #344054;
             line-height: 1.9;
             word-break: keep-all;
+            text-align: left;
+        }
+
+        .info-body p {
+            margin-bottom: 16px;
         }
 
         /* 반응형 */
         @media (max-width: 960px) {
             .detail-hero {
                 grid-template-columns: 1fr;
-            }
-            .short-desc {
-                text-align: left;
             }
         }
 
@@ -297,36 +348,48 @@
 
     <!-- 게임 상세 내용 -->
     <main class="detail-container">
-        <h1 class="game-title"></h1>
+        <div class="detail-top-actions">
+            <button type="button" class="btn-back" id="backBtn">← 이전 화면으로</button>
+            <span class="status-badge" id="apiStatusBadge">상세 정보 불러오는 중...</span>
+        </div>
+
+        <h1 class="game-title" id="gameTitle">게임 제목 불러오는 중...</h1>
 
         <section class="detail-hero">
-            <!-- 좌측 메인 스크린샷/영상 영역 -->
-            <div class="media-placeholder">
-                <!-- API 연동 시: <img src="스크린샷URL" alt="게임 메인 이미지"> -->
-                메인 스크린샷 / 영상 영역
+            <!-- 좌측 메인 스크린샷 영역 -->
+            <div class="media-placeholder" id="mainMediaBox">
+                메인 스크린샷 영역
             </div>
 
             <!-- 우측 커버 및 기본 정보 -->
             <aside class="side-info">
-                <div class="cover-placeholder">
-                    <!-- API 연동 시: <img src="커버URL" alt="게임 커버 이미지"> -->
+                <div class="cover-placeholder" id="coverMediaBox">
                     게임 커버 이미지 영역
                 </div>
 
-                <p class="short-desc">
+                <p class="short-desc" id="shortDesc">
+                    게임 요약 정보를 불러오는 중입니다.
                 </p>
 
                 <div class="meta-row">
                     <span class="meta-label">개발자:</span>
-                    <span class="meta-value">Pearl Abyss</span>
+                    <span class="meta-value" id="developerName">-</span>
+                </div>
+
+                <div class="meta-row">
+                    <span class="meta-label">출시일:</span>
+                    <span class="meta-value" id="releasedDate">-</span>
+                </div>
+
+                <div class="meta-row">
+                    <span class="meta-label">메타크리틱 / 평점:</span>
+                    <span class="meta-value" id="ratingInfo">-</span>
                 </div>
 
                 <div class="genre-block">
                     <span class="meta-label">장르</span>
-                    <div class="genre-tags">
-                        <span class="genre-tag"></span>
-                        <span class="genre-tag"></span>
-                        <span class="genre-tag"></span>
+                    <div class="genre-tags" id="genreTags">
+                        <span class="genre-tag">불러오는 중</span>
                     </div>
                 </div>
             </aside>
@@ -336,22 +399,166 @@
         <section class="info-section">
             <h2 class="section-heading">게임 정보</h2>
             <div class="info-content">
-                <h3 class="info-subtitle"></h3>
-                <p class="info-body">
-                    <br>
-                    <br>
-                    <br>
-                   <br>
-                    <br>
-                   <br>
-                    <br>
-                    <br>
-                    <br>
-                   
-                </p>
+                <h3 class="info-subtitle" id="infoSubtitle">상세 소개</h3>
+                <div class="info-body" id="infoBody">
+                    상세 설명을 불러오는 중입니다.
+                </div>
             </div>
         </section>
     </main>
 
+    <script>
+        // ==========================================
+        // 1. RAWG API 키 설정
+        // ==========================================
+        const RAWG_API_KEY = "";
+
+        // URL 파라미터에서 게임 ID 읽기 (?id=3498)
+        const params = new URLSearchParams(window.location.search);
+        const gameId = params.get("id");
+
+        // API 키 미입력 또는 오류 시 보여줄 샘플 데이터
+        const FALLBACK_DETAIL = {
+            name: "The Witcher 3: Wild Hunt",
+            released: "2015-05-18",
+            rating: 4.65,
+            metacritic: 92,
+            background_image: "",
+            screenshot_url: "",
+            developers: [{ name: "CD PROJEKT RED" }],
+            genres: [{ name: "RPG" }, { name: "Adventure" }],
+            description_raw:
+                "괴물 사냥꾼 게롤트가 되어 거대한 오픈월드 대륙을 여행하며 계약 의뢰와 메인 스토리를 풀어나가는 액션 RPG입니다.\n\n선택과 행동에 따라 주변 인물과 세계의 결말이 달라지며, 검술과 표식 마법, 연금술 조합을 활용한 전투를 즐길 수 있습니다."
+        };
+
+        // 뒤로가기 버튼 동작
+        document.getElementById("backBtn").addEventListener("click", () => {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = "test.html";
+            }
+        });
+
+        // HTML 태그 제거 및 문단 분리 헬퍼
+        function formatDescriptionParagraphs(rawText, fallbackText) {
+            const cleaned = (rawText || "")
+                .replace(/<br\s*\/?>/gi, "\n")
+                .replace(/<\/p>/gi, "\n\n")
+                .replace(/<[^>]+>/g, "")
+                .trim();
+
+            const sourceText = cleaned || fallbackText || "상세 설명 정보가 제공되지 않았습니다.";
+            return sourceText
+                .split(/\n\s*\n|\n/)
+                .map(line => line.trim())
+                .filter(Boolean);
+        }
+
+        function setBoxImage(boxEl, imageUrl, altText, emptyLabel) {
+            if (imageUrl) {
+                boxEl.classList.add("has-image");
+                boxEl.innerHTML = `<img src="${imageUrl}" alt="${altText}">`;
+            } else {
+                boxEl.classList.remove("has-image");
+                boxEl.textContent = emptyLabel;
+            }
+        }
+
+        function renderGameDetail(game, screenshotUrl, badgeText) {
+            document.title = `GAME. - ${game.name}`;
+            document.getElementById("apiStatusBadge").textContent = badgeText;
+            document.getElementById("gameTitle").textContent = game.name || "제목 정보 없음";
+
+            const mainImg = screenshotUrl || game.background_image || "";
+            const coverImg = game.background_image || screenshotUrl || "";
+
+            setBoxImage(
+                document.getElementById("mainMediaBox"),
+                mainImg,
+                `${game.name} 스크린샷`,
+                "메인 스크린샷 영역"
+            );
+            setBoxImage(
+                document.getElementById("coverMediaBox"),
+                coverImg,
+                `${game.name} 커버 이미지`,
+                "게임 커버 이미지 영역"
+            );
+
+            const paragraphs = formatDescriptionParagraphs(game.description_raw, FALLBACK_DETAIL.description_raw);
+            const firstParagraph = paragraphs[0] || "게임 소개 정보가 없습니다.";
+            document.getElementById("shortDesc").textContent =
+                firstParagraph.length > 220 ? `${firstParagraph.slice(0, 220)}...` : firstParagraph;
+
+            const devs = (game.developers || []).map(d => d.name).filter(Boolean);
+            document.getElementById("developerName").textContent = devs.length > 0 ? devs.join(", ") : "정보 없음";
+
+            document.getElementById("releasedDate").textContent = game.released || "미정";
+
+            const metaText = game.metacritic ? `메타크리틱 ${game.metacritic}` : "메타크리틱 미집계";
+            const ratingText = game.rating ? `평점 ★ ${game.rating}` : "평점 없음";
+            document.getElementById("ratingInfo").textContent = `${metaText} · ${ratingText}`;
+
+            const genreContainer = document.getElementById("genreTags");
+            const genres = (game.genres || []).slice(0, 4);
+            if (genres.length > 0) {
+                genreContainer.innerHTML = genres
+                    .map(g => `<span class="genre-tag">${g.name}</span>`)
+                    .join("");
+            } else {
+                genreContainer.innerHTML = `<span class="genre-tag">장르 미분류</span>`;
+            }
+
+            document.getElementById("infoSubtitle").textContent = `${game.name} 상세 소개`;
+            document.getElementById("infoBody").innerHTML = paragraphs
+                .map(p => `<p>${p}</p>`)
+                .join("");
+        }
+
+        async function loadGameDetail() {
+            if (!gameId || !RAWG_API_KEY || RAWG_API_KEY === "YOUR_RAWG_API_KEY") {
+                renderGameDetail(
+                    FALLBACK_DETAIL,
+                    "",
+                    !RAWG_API_KEY || RAWG_API_KEY === "YOUR_RAWG_API_KEY"
+                        ? "API 키 입력 시 실시간 상세 표시"
+                        : "샘플 상세 화면"
+                );
+                return;
+            }
+
+            try {
+                const detailUrl = `https://api.rawg.io/api/games/${encodeURIComponent(gameId)}?key=${encodeURIComponent(RAWG_API_KEY)}`;
+                const shotUrl = `https://api.rawg.io/api/games/${encodeURIComponent(gameId)}/screenshots?key=${encodeURIComponent(RAWG_API_KEY)}`;
+
+                const [detailRes, shotRes] = await Promise.all([
+                    fetch(detailUrl),
+                    fetch(shotUrl)
+                ]);
+
+                if (!detailRes.ok) {
+                    throw new Error("게임 상세 정보를 불러오지 못했습니다.");
+                }
+
+                const detailData = await detailRes.json();
+                let screenshotUrl = "";
+
+                if (shotRes.ok) {
+                    const shotData = await shotRes.json();
+                    if (shotData.results && shotData.results.length > 0) {
+                        screenshotUrl = shotData.results[0].image || "";
+                    }
+                }
+
+                renderGameDetail(detailData, screenshotUrl, "RAWG API 실시간 연동");
+            } catch (err) {
+                console.error(err);
+                renderGameDetail(FALLBACK_DETAIL, "", "연동 오류로 기본 정보 표시");
+            }
+        }
+
+        loadGameDetail();
+    </script>
 </body>
 </html>
