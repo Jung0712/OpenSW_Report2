@@ -1,771 +1,303 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GAME. - 게임 탐색</title>
-    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
-    <style>
-        :root {
-            --primary-color: #3b52e2;
-            --primary-hover: #2a3eb2;
-            --primary-soft: #eef2ff;
-            --dark-color: #1a1e29;
-            --gray-text: #667085;
-            --border-color: #eaecf0;
-            --placeholder-bg: #f8f9fc;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
-        }
-
-        body {
-            background-color: #ffffff;
-            color: var(--dark-color);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* 상단 헤더 */
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 6%;
-            border-bottom: 1px solid var(--border-color);
-            background-color: #ffffff;
-            position: sticky;
-            top: 0;
-            z-index: 10;
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: 800;
-            color: #101828;
-            letter-spacing: -0.5px;
-            text-decoration: none;
-        }
-
-        .logo span {
-            color: var(--primary-color);
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 40px;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #475467;
-            font-size: 15px;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        nav a.active,
-        nav a:hover {
-            color: var(--primary-color);
-            font-weight: 700;
-        }
-
-        .header-buttons {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-        }
-
-        .btn-login {
-            text-decoration: none;
-            color: #344054;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .btn-start-dark {
-            background-color: var(--dark-color);
-            color: #ffffff;
-            padding: 11px 26px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-            transition: background-color 0.2s;
-        }
-
-        .btn-start-dark:hover {
-            background-color: #0b0d12;
-        }
-
-        /* 메인 레이아웃 (좌측 사이드바 + 우측 게임 리스트) */
-        .page-container {
-            display: flex;
-            flex: 1;
-            width: 100%;
-            max-width: 1440px;
-            margin: 0 auto;
-        }
-
-        /* 좌측 카테고리 사이드바 */
-        .sidebar {
-            width: 280px;
-            flex-shrink: 0;
-            padding: 36px 28px;
-            border-right: 1px solid var(--border-color);
-        }
-
-        .sidebar-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 32px;
-        }
-
-        .sidebar-title {
-            font-size: 20px;
-            font-weight: 800;
-            color: #101828;
-        }
-
-        .btn-reset {
-            border: none;
-            background: none;
-            color: var(--primary-color);
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .btn-reset:hover {
-            text-decoration: underline;
-        }
-
-        .filter-group {
-            margin-bottom: 36px;
-        }
-
-        .filter-group-title {
-            font-size: 17px;
-            font-weight: 700;
-            color: #667085;
-            margin-bottom: 18px;
-        }
-
-        .filter-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .filter-item label {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            cursor: pointer;
-            font-size: 15.5px;
-            font-weight: 600;
-            color: #667085;
-            user-select: none;
-            transition: color 0.15s;
-        }
-
-        .filter-item label:hover {
-            color: #101828;
-        }
-
-        /* 커스텀 체크박스 */
-        .filter-item input[type="checkbox"] {
-            appearance: none;
-            -webkit-appearance: none;
-            width: 22px;
-            height: 22px;
-            border: 1.5px solid #98a2b3;
-            border-radius: 3px;
-            background-color: #ffffff;
-            cursor: pointer;
-            position: relative;
-            flex-shrink: 0;
-            transition: all 0.15s ease;
-        }
-
-        .filter-item input[type="checkbox"]:checked {
-            border-color: var(--primary-color);
-            background-color: var(--primary-color);
-        }
-
-        .filter-item input[type="checkbox"]:checked::after {
-            content: '';
-            position: absolute;
-            left: 6px;
-            top: 2px;
-            width: 6px;
-            height: 11px;
-            border: solid #ffffff;
-            border-width: 0 2.5px 2.5px 0;
-            transform: rotate(45deg);
-        }
-
-        .filter-item input[type="checkbox"]:checked + span {
-            color: #101828;
-        }
-
-        /* 우측 게임 그리드 영역 */
-        .content-area {
-            flex: 1;
-            padding: 36px 56px 72px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .content-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .active-filters {
-            font-size: 14px;
-            font-weight: 600;
-            color: #475467;
-        }
-
-        .status-note {
-            font-size: 12.5px;
-            color: var(--gray-text);
-        }
-
-        .game-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 28px;
-        }
-
-        /* 게임 카드 */
-        .game-card {
-            background-color: #ffffff;
-            border: 1.5px solid #e4e7ec;
-            border-radius: 12px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            text-decoration: none;
-            color: inherit;
-            cursor: pointer;
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .game-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--primary-color);
-            box-shadow: 0 10px 24px rgba(16, 24, 40, 0.08);
-        }
-
-        .game-card-thumb {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background-color: #eef2f6;
-            object-fit: cover;
-            display: block;
-        }
-
-        .game-card-thumb-empty {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background-color: #eef2f6;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #98a2b3;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .game-card-body {
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            flex: 1;
-        }
-
-        .game-card-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--primary-color);
-        }
-
-        .game-card-title {
-            font-size: 17px;
-            font-weight: 800;
-            color: #101828;
-            line-height: 1.35;
-            word-break: keep-all;
-        }
-
-        .game-card-meta {
-            font-size: 13px;
-            color: var(--gray-text);
-        }
-
-        .game-card-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: auto;
-            padding-top: 8px;
-        }
-
-        .game-tag {
-            background-color: #f2f4f7;
-            color: #344054;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .empty-grid-box {
-            grid-column: 1 / -1;
-            padding: 60px 20px;
-            text-align: center;
-            border: 1.5px dashed #d0d5dd;
-            border-radius: 12px;
-            color: var(--gray-text);
-            font-size: 15px;
-        }
-
-        /* 더 보기 영역 */
-        .load-more-wrap {
-            margin-top: 36px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .btn-load-more {
-            padding: 13px 32px;
-            border-radius: 10px;
-            border: 1.5px solid var(--border-color);
-            background-color: #ffffff;
-            color: #101828;
-            font-size: 14.5px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-
-        .btn-load-more:hover:not(:disabled) {
-            border-color: var(--primary-color);
-            background-color: var(--primary-soft);
-            color: var(--primary-color);
-        }
-
-        .btn-load-more:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-        }
-
-        .load-more-hint {
-            font-size: 12.5px;
-            color: var(--gray-text);
-        }
-
-        /* 반응형 처리 */
-        @media (max-width: 1024px) {
-            .game-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 20px;
-            }
-            .content-area {
-                padding: 28px 32px 60px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            header {
-                padding: 16px 5%;
-            }
-            nav ul {
-                gap: 20px;
-            }
-            .page-container {
-                flex-direction: column;
-            }
-            .sidebar {
-                width: 100%;
-                border-right: none;
-                border-bottom: 1px solid var(--border-color);
-                padding: 24px 5%;
-            }
-            .filter-list {
-                flex-direction: row;
-                flex-wrap: wrap;
-                gap: 12px 20px;
-            }
-            .content-area {
-                padding: 24px 5% 52px;
-            }
-            .game-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>게임 탐색 - GAME.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#3b52e2",
+            primaryHover: "#2a3eb2",
+          },
+        },
+      },
+    };
+  </script>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <div id="root" class="flex-1 flex flex-col"></div>
 
-    <!-- 상단 헤더 -->
-    <header>
-        <a href="index.html" class="logo">GAME<span>.</span></a>
-        <nav>
-            <ul>
-                <li><a href="index.html">홈</a></li>
-                <li><a href="explore.html" class="active">게임 탐색</a></li>
-                <li><a href="test.html">취향 테스트</a></li>
-            </ul>
-        </nav>
-        <div class="header-buttons">
-            <a href="login.html" class="btn-login">로그인</a>
-            <a href="test.html" class="btn-start-dark">시작하기</a>
-        </div>
-    </header>
+  <script type="text/babel">
+    const { useEffect, useState } = React;
+    const API_BASE = "http://localhost:8000";
+    const PAGE_SIZE = 12;
 
-    <!-- 메인 영역 -->
-    <div class="page-container">
-        <!-- 좌측 카테고리 필터 -->
-        <aside class="sidebar">
-            <div class="sidebar-top">
-                <h2 class="sidebar-title">카테고리</h2>
-                <button type="button" class="btn-reset" id="resetFiltersBtn">초기화</button>
-            </div>
+    const TAG_FILTERS = [
+      { label: "싱글 플레이", value: "singleplayer" },
+      { label: "멀티 플레이", value: "multiplayer" },
+      { label: "협동 (Co-op)", value: "co-op" },
+      { label: "PVP", value: "pvp" },
+      { label: "스토리 중심", value: "story-rich" },
+      { label: "오픈월드", value: "open-world" },
+    ];
 
-            <div class="filter-group">
-                <h3 class="filter-group-title">플레이모드</h3>
-                <ul class="filter-list">
-                    <li class="filter-item">
-                        <label>
-                            <input type="checkbox" name="mode" value="singleplayer">
-                            <span>싱글 플레이</span>
-                        </label>
-                    </li>
-                    <li class="filter-item">
-                        <label>
-                            <input type="checkbox" name="mode" value="multiplayer">
-                            <span>멀티 플레이</span>
-                        </label>
-                    </li>
-                    <li class="filter-item">
-                        <label>
-                            <input type="checkbox" name="mode" value="coop">
-                            <span>협동</span>
-                        </label>
-                    </li>
-                    <li class="filter-item">
-                        <label>
-                            <input type="checkbox" name="mode" value="pvp">
-                            <span>PVP</span>
-                        </label>
-                    </li>
-                </ul>
-            </div>
+    const GENRE_FILTERS = [
+      { label: "액션", value: "action" },
+      { label: "어드벤처", value: "adventure" },
+      { label: "RPG", value: "role-playing-games-rpg" },
+      { label: "전략", value: "strategy" },
+      { label: "시뮬레이션", value: "simulation" },
+      { label: "퍼즐", value: "puzzle" },
+      { label: "인디", value: "indie" },
+      { label: "레이싱", value: "racing" },
+    ];
 
-            <div class="filter-group">
-                <h3 class="filter-group-title">게임 장르</h3>
-                <ul class="filter-list">
-                    <li class="filter-item">
-                        <label>
-                            <input type="checkbox" name="genre" value="action">
-                            <span>액션 (Action)</span>
-                        </label>
-                    </li>
-                    <li class="filter-item">
-                        <label>
-                            <input type="checkbox" name="genre" value="open-world" checked>
-                            <span>오픈월드 (Open World)</span>
-                        </label>
-                    </li>
-                    <li class="filter-item">
-                        <label>
-                            <input type="checkbox" name="genre" value="adventure">
-                            <span>어드벤처 (Adventure)</span>
-                        </label>
-                    </li>
-                    <li class="filter-item">
-                        <label>
-                            <input type="checkbox" name="genre" value="rpg">
-                            <span>롤플레잉 (RPG)</span>
-                        </label>
-                    </li>
-                </ul>
-            </div>
-        </aside>
+    function GameCardImage({ src, alt }) {
+      const [broken, setBroken] = useState(!src);
 
-        <!-- 우측 게임 그리드 및 더 보기 -->
-        <main class="content-area">
-            <div class="content-header">
-                <p class="active-filters" id="activeFilterText">선택된 필터: 오픈월드 (Open World)</p>
-                <span class="status-note" id="exploreStatus">페이지당 12개 · 2015~2026년 · 메타크리틱 순</span>
-            </div>
+      if (broken) {
+        return (
+          <div className="w-full h-40 bg-gradient-to-br from-indigo-100 to-slate-200 flex items-center justify-center px-4 text-center">
+            <span className="text-sm font-bold text-slate-600 line-clamp-2">{alt}</span>
+          </div>
+        );
+      }
 
-            <section class="game-grid" id="gameGrid"></section>
+      return (
+        <img
+          src={src}
+          alt={alt}
+          onError={() => setBroken(true)}
+          className="w-full h-40 object-cover bg-slate-100"
+        />
+      );
+    }
 
-            <div class="load-more-wrap" id="loadMoreWrap">
-                <button type="button" class="btn-load-more" id="loadMoreBtn">더 보기</button>
-                <span class="load-more-hint" id="loadMoreHint"></span>
-            </div>
-        </main>
-    </div>
+    function ExploreApp() {
+      const [selectedGenres, setSelectedGenres] = useState([]);
+      const [selectedTags, setSelectedTags] = useState([]);
+      const [games, setGames] = useState([]);
+      const [page, setPage] = useState(1);
+      const [hasMore, setHasMore] = useState(true);
+      const [loading, setLoading] = useState(false);
+      const [loadingMore, setLoadingMore] = useState(false);
+      const [errorMsg, setErrorMsg] = useState("");
 
-    <script>
-        // ==========================================
-        // 1. RAWG API 키 및 페이지네이션 설정
-        // ==========================================
-        const RAWG_API_KEY = "";
-        const DATE_RANGE = "2015-01-01,2026-12-31";
-        const PAGE_SIZE = 12;
-
-        const GENRE_SLUG_MAP = {
-            "action": "action",
-            "open-world": "adventure",
-            "adventure": "adventure",
-            "rpg": "role-playing-games-rpg"
-        };
-
-        const GENRE_TAG_MAP = {
-            "open-world": "open-world"
-        };
-
-        const MODE_TAG_MAP = {
-            "singleplayer": "singleplayer",
-            "multiplayer": "multiplayer",
-            "coop": "co-op",
-            "pvp": "pvp"
-        };
-
-        const FALLBACK_EXPLORE_GAMES = [
-            { id: 3498, name: "The Witcher 3: Wild Hunt", released: "2015-05-18", metacritic: 92, rating: 4.65, background_image: "", genres: [{ name: "RPG" }, { name: "Adventure" }] },
-            { id: 28, name: "Red Dead Redemption 2", released: "2018-10-26", metacritic: 97, rating: 4.59, background_image: "", genres: [{ name: "Action" }, { name: "Adventure" }] },
-            { id: 3328, name: "The Witcher 3: Wild Hunt - Complete Edition", released: "2016-08-30", metacritic: 93, rating: 4.66, background_image: "", genres: [{ name: "RPG" }, { name: "Action" }] },
-            { id: 4200, name: "Portal 2", released: "2011-04-18", metacritic: 95, rating: 4.61, background_image: "", genres: [{ name: "Puzzle" }, { name: "Adventure" }] },
-            { id: 5286, name: "Tomb Raider (2013)", released: "2013-03-05", metacritic: 86, rating: 4.41, background_image: "", genres: [{ name: "Action" }, { name: "Adventure" }] },
-            { id: 13536, name: "Portal", released: "2007-10-09", metacritic: 90, rating: 4.49, background_image: "", genres: [{ name: "Puzzle" }, { name: "Adventure" }] }
-        ];
-
-        const gameGrid = document.getElementById("gameGrid");
-        const activeFilterText = document.getElementById("activeFilterText");
-        const exploreStatus = document.getElementById("exploreStatus");
-        const checkboxes = document.querySelectorAll('.sidebar input[type="checkbox"]');
-        const resetFiltersBtn = document.getElementById("resetFiltersBtn");
-        const loadMoreBtn = document.getElementById("loadMoreBtn");
-        const loadMoreHint = document.getElementById("loadMoreHint");
-
-        let currentPage = 1;
-        let totalRendered = 0;
-        let hasMorePages = false;
-        let isLoading = false;
-
-        function getSelectedFilters() {
-            const selectedModes = [];
-            const selectedGenres = [];
-            const selectedLabels = [];
-
-            checkboxes.forEach((cb) => {
-                if (!cb.checked) return;
-                const labelText = cb.parentElement.querySelector("span").textContent.trim();
-                selectedLabels.push(labelText);
-
-                if (cb.name === "mode") {
-                    selectedModes.push(cb.value);
-                } else if (cb.name === "genre") {
-                    selectedGenres.push(cb.value);
-                }
-            });
-
-            return { selectedModes, selectedGenres, selectedLabels };
+      const fetchGames = async (targetPage, append = false, genres = selectedGenres, tags = selectedTags) => {
+        if (append) {
+          setLoadingMore(true);
+        } else {
+          setLoading(true);
+          setErrorMsg("");
         }
 
-        function updateFilterSummary(selectedLabels) {
-            if (selectedLabels.length === 0) {
-                activeFilterText.textContent = "선택된 필터: 전체 추천 게임";
-            } else {
-                activeFilterText.textContent = `선택된 필터: ${selectedLabels.join(", ")}`;
-            }
+        const params = new URLSearchParams({
+          page: String(targetPage),
+          page_size: String(PAGE_SIZE),
+        });
+        if (genres.length > 0) params.set("genres", genres.join(","));
+        if (tags.length > 0) params.set("tags", tags.join(","));
+
+        try {
+          const res = await fetch(`${API_BASE}/api/explore?${params.toString()}`);
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data.detail || "게임 목록을 불러오지 못했습니다.");
+          }
+          const items = data.results || [];
+          setGames((prev) => (append ? [...prev, ...items] : items));
+          setPage(targetPage);
+          setHasMore(items.length === PAGE_SIZE);
+        } catch (err) {
+          if (!append) setGames([]);
+          setHasMore(false);
+          setErrorMsg(
+            err.message || "FastAPI 백엔드 서버(http://localhost:8000)에 연결할 수 없습니다."
+          );
+        } finally {
+          setLoading(false);
+          setLoadingMore(false);
         }
+      };
 
-        function updateLoadMoreUI(totalCount) {
-            if (totalRendered === 0) {
-                loadMoreBtn.style.display = "none";
-                loadMoreHint.textContent = "";
-                return;
-            }
+      useEffect(() => {
+        fetchGames(1, false, selectedGenres, selectedTags);
+      }, [selectedGenres, selectedTags]);
 
-            loadMoreBtn.style.display = "inline-block";
-            if (hasMorePages) {
-                loadMoreBtn.disabled = isLoading;
-                loadMoreBtn.textContent = isLoading ? "불러오는 중..." : "더 보기";
-                loadMoreHint.textContent = totalCount
-                    ? `현재 ${totalRendered}개 표시 중 (전체 약 ${totalCount.toLocaleString()}건)`
-                    : `현재 ${totalRendered}개 표시 중`;
-            } else {
-                loadMoreBtn.disabled = true;
-                loadMoreBtn.textContent = "모든 게임을 불러왔어요";
-                loadMoreHint.textContent = `총 ${totalRendered}개 표시 완료`;
-            }
-        }
+      const toggleItem = (list, setList, value) => {
+        setList(list.includes(value) ? list.filter((v) => v !== value) : [...list, value]);
+      };
 
-        function appendGameCards(games, isFallback) {
-            games.forEach((game) => {
-                totalRendered += 1;
-                const card = document.createElement("a");
-                card.className = "game-card";
-                card.href = `detail.html?id=${game.id}`;
+      const resetFilters = () => {
+        setSelectedGenres([]);
+        setSelectedTags([]);
+      };
 
-                const metaScore = game.metacritic ? `메타크리틱 ${game.metacritic}` : `평점 ★ ${game.rating || "-"}`;
-                const releaseYear = game.released ? game.released.slice(0, 4) : "연도 미정";
-                const genresHtml = (game.genres || [])
-                    .slice(0, 3)
-                    .map(g => `<span class="game-tag">${g.name}</span>`)
-                    .join("");
+      return (
+        <>
+          <header className="bg-white border-b border-slate-200 px-6 md:px-12 py-4 flex items-center justify-between sticky top-0 z-10">
+            <a href="index.html" className="text-2xl font-extrabold tracking-tight text-slate-900">
+              GAME<span className="text-primary">.</span>
+            </a>
+            <nav className="flex items-center gap-6 text-sm font-medium text-slate-600">
+              <a href="index.html" className="hover:text-slate-900">홈</a>
+              <a href="test.html" className="hover:text-slate-900">취향 테스트</a>
+              <a href="explore.html" className="text-primary font-bold">게임 탐색</a>
+            </nav>
+          </header>
 
-                const thumbHtml = game.background_image
-                    ? `<img class="game-card-thumb" src="${game.background_image}" alt="${game.name}" loading="lazy">`
-                    : `<div class="game-card-thumb-empty">${isFallback ? "API 키 입력 시 이미지 표시" : "이미지 없음"}</div>`;
+          <main className="flex-1 max-w-6xl w-full mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
+            {/* 좌측 필터 패널 */}
+            <aside className="bg-white rounded-2xl border border-slate-200 p-6 h-fit shadow-sm space-y-6">
+              <div className="flex items-center justify-between">
+                <h1 className="font-bold text-lg text-slate-900">게임 탐색 필터</h1>
+                {(selectedGenres.length > 0 || selectedTags.length > 0) && (
+                  <button
+                    onClick={resetFilters}
+                    className="text-xs font-semibold text-primary hover:underline"
+                  >
+                    초기화
+                  </button>
+                )}
+              </div>
 
-                card.innerHTML = `
-                    ${thumbHtml}
-                    <div class="game-card-body">
-                        <div class="game-card-top">
-                            <span>#${totalRendered}</span>
-                            <span>${metaScore}</span>
+              <div>
+                <h2 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5">
+                  플레이 스타일 · 태그
+                </h2>
+                <div className="space-y-1.5">
+                  {TAG_FILTERS.map((tag) => {
+                    const checked = selectedTags.includes(tag.value);
+                    return (
+                      <label
+                        key={tag.value}
+                        className="flex items-center gap-2.5 text-sm py-1 px-2 rounded-lg hover:bg-slate-50 cursor-pointer"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => toggleItem(selectedTags, setSelectedTags, tag.value)}
+                          className="rounded border-slate-300 text-primary focus:ring-primary"
+                        />
+                        <span className={checked ? "font-semibold text-slate-900" : "text-slate-700"}>
+                          {tag.label}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <h2 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5">
+                  장르
+                </h2>
+                <div className="space-y-1.5">
+                  {GENRE_FILTERS.map((genre) => {
+                    const checked = selectedGenres.includes(genre.value);
+                    return (
+                      <label
+                        key={genre.value}
+                        className="flex items-center gap-2.5 text-sm py-1 px-2 rounded-lg hover:bg-slate-50 cursor-pointer"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => toggleItem(selectedGenres, setSelectedGenres, genre.value)}
+                          className="rounded border-slate-300 text-primary focus:ring-primary"
+                        />
+                        <span className={checked ? "font-semibold text-slate-900" : "text-slate-700"}>
+                          {genre.label}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+            </aside>
+
+            {/* 우측 게임 목록 */}
+            <section className="md:col-span-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <div>
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-primary">
+                    2015–2026 · FastAPI + RAWG 연동
+                  </span>
+                  <h2 className="text-2xl font-extrabold text-slate-900 mt-2">
+                    불러온 게임 ({games.length}개)
+                  </h2>
+                </div>
+              </div>
+
+              {loading ? (
+                <div className="bg-white rounded-2xl border border-slate-200 p-14 text-center text-slate-500">
+                  RAWG 게임 목록을 불러오는 중입니다...
+                </div>
+              ) : errorMsg ? (
+                <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-sm text-amber-900">
+                  <p className="font-bold mb-1">탐색 목록을 불러오지 못했습니다</p>
+                  <p className="text-amber-800 mb-3">{errorMsg}</p>
+                  <code className="block bg-white/80 rounded-lg p-3 text-xs text-slate-700">
+                    $env:RAWG_API_KEY="발급받은_API_키"; python -m uvicorn main:app --reload --port 8000
+                  </code>
+                </div>
+              ) : games.length === 0 ? (
+                <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center">
+                  <p className="text-slate-600 font-medium mb-4">선택한 필터 조건에 맞는 게임이 없습니다.</p>
+                  <button
+                    onClick={resetFilters}
+                    className="px-4 py-2 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-primaryHover"
+                  >
+                    필터 초기화
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    {games.map((game, idx) => (
+                      <a
+                        key={`${game.id}-${idx}`}
+                        href={`detail.html?id=${game.id}`}
+                        className="block bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-md transition"
+                      >
+                        <GameCardImage src={game.background_image} alt={game.name} />
+                        <div className="p-4">
+                          <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
+                            <span>#{idx + 1}</span>
+                            <span className="font-semibold text-amber-600">
+                              {game.metacritic ? `MC ${game.metacritic}` : ""}
+                              {game.metacritic && game.rating ? " · " : ""}
+                              {game.rating ? `★ ${game.rating}` : ""}
+                            </span>
+                          </div>
+                          <h3 className="font-bold text-slate-900 truncate">{game.name}</h3>
+                          <p className="text-xs text-slate-500 mt-1 truncate">
+                            {(game.released || "").slice(0, 4)} · {(game.genres || []).join(", ")}
+                          </p>
                         </div>
-                        <h3 class="game-card-title">${game.name}</h3>
-                        <p class="game-card-meta">출시연도: ${releaseYear}${isFallback ? " · 샘플 데이터" : ""}</p>
-                        <div class="game-card-tags">${genresHtml}</div>
-                    </div>
-                `;
+                      </a>
+                    ))}
+                  </div>
 
-                gameGrid.appendChild(card);
-            });
-        }
+                  <div className="mt-8 text-center">
+                    <button
+                      disabled={!hasMore || loadingMore}
+                      onClick={() => fetchGames(page + 1, true)}
+                      className="px-6 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-800 hover:bg-slate-50 disabled:opacity-40 transition"
+                    >
+                      {loadingMore
+                        ? "불러오는 중..."
+                        : hasMore
+                        ? `더 보기 (${PAGE_SIZE}개씩)`
+                        : "모든 게임을 불러왔습니다"}
+                    </button>
+                  </div>
+                </>
+              )}
+            </section>
+          </main>
+        </>
+      );
+    }
 
-        async function loadExploreGames({ append = false } = {}) {
-            if (isLoading) return;
-            isLoading = true;
-
-            const { selectedModes, selectedGenres, selectedLabels } = getSelectedFilters();
-            updateFilterSummary(selectedLabels);
-
-            if (!append) {
-                currentPage = 1;
-                totalRendered = 0;
-                hasMorePages = false;
-                gameGrid.innerHTML = `<div class="empty-grid-box">조건에 맞는 게임을 불러오는 중입니다...</div>`;
-            }
-            updateLoadMoreUI(0);
-
-            if (!RAWG_API_KEY || RAWG_API_KEY === "YOUR_RAWG_API_KEY") {
-                exploreStatus.textContent = "API 키 입력 시 실시간 검색 · 기본 샘플 표시";
-                if (!append) gameGrid.innerHTML = "";
-                appendGameCards(FALLBACK_EXPLORE_GAMES, true);
-                hasMorePages = false;
-                isLoading = false;
-                updateLoadMoreUI(FALLBACK_EXPLORE_GAMES.length);
-                return;
-            }
-
-            try {
-                const url = new URL("https://api.rawg.io/api/games");
-                url.searchParams.set("key", RAWG_API_KEY);
-                url.searchParams.set("page", String(currentPage));
-                url.searchParams.set("page_size", String(PAGE_SIZE));
-                url.searchParams.set("dates", DATE_RANGE);
-                url.searchParams.set("ordering", "-metacritic");
-
-                const mappedGenres = selectedGenres
-                    .map(g => GENRE_SLUG_MAP[g])
-                    .filter(Boolean);
-                if (mappedGenres.length > 0) {
-                    url.searchParams.set("genres", [...new Set(mappedGenres)].join(","));
-                }
-
-                const mappedTags = [];
-                selectedModes.forEach((m) => {
-                    if (MODE_TAG_MAP[m]) mappedTags.push(MODE_TAG_MAP[m]);
-                });
-                selectedGenres.forEach((g) => {
-                    if (GENRE_TAG_MAP[g]) mappedTags.push(GENRE_TAG_MAP[g]);
-                });
-                if (mappedTags.length > 0) {
-                    url.searchParams.set("tags", [...new Set(mappedTags)].join(","));
-                }
-
-                const response = await fetch(url.toString());
-                if (!response.ok) throw new Error("RAWG API 요청 실패");
-
-                const data = await response.json();
-                const results = data.results || [];
-
-                if (!append) {
-                    gameGrid.innerHTML = "";
-                }
-
-                if (totalRendered === 0 && results.length === 0) {
-                    gameGrid.innerHTML = `<div class="empty-grid-box">선택한 조건에 맞는 게임이 없어요. 다른 필터를 조합해 보세요.</div>`;
-                    hasMorePages = false;
-                } else {
-                    appendGameCards(results, false);
-                    hasMorePages = Boolean(data.next);
-                }
-
-                exploreStatus.textContent = `페이지당 ${PAGE_SIZE}개 · 2015~2026년 · 메타크리틱 순`;
-                isLoading = false;
-                updateLoadMoreUI(data.count || 0);
-            } catch (err) {
-                console.error(err);
-                exploreStatus.textContent = "연동 오류로 기본 샘플 표시";
-                if (!append) {
-                    gameGrid.innerHTML = "";
-                    appendGameCards(FALLBACK_EXPLORE_GAMES, true);
-                }
-                hasMorePages = false;
-                isLoading = false;
-                updateLoadMoreUI(totalRendered);
-            }
-        }
-
-        checkboxes.forEach((cb) => {
-            cb.addEventListener("change", () => loadExploreGames({ append: false }));
-        });
-
-        resetFiltersBtn.addEventListener("click", () => {
-            checkboxes.forEach((cb) => {
-                cb.checked = false;
-            });
-            loadExploreGames({ append: false });
-        });
-
-        loadMoreBtn.addEventListener("click", () => {
-            if (!hasMorePages || isLoading) return;
-            currentPage += 1;
-            loadExploreGames({ append: true });
-        });
-
-        loadExploreGames({ append: false });
-    </script>
+    ReactDOM.createRoot(document.getElementById("root")).render(<ExploreApp />);
+  </script>
 </body>
 </html>
